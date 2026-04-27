@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 04-create-jobs-job-functions-table
+      author: scraper
+      changes:
+        - createTable:
+            tableName: jobs_job_functions
+            columns:
+              - column:
+                  name: job_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_jjf_job
+                    references: jobs(id)
+                    deleteCascade: true
+              - column:
+                  name: job_function_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_jjf_function
+                    references: job_functions(id)
+        - addPrimaryKey:
+            tableName: jobs_job_functions
+            columnNames: job_id, job_function_id
+            constraintName: pk_jobs_job_functions

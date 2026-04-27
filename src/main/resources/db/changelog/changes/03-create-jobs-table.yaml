@@ -1,0 +1,60 @@
+databaseChangeLog:
+  - changeSet:
+      id: 03-create-jobs-table
+      author: scraper
+      changes:
+        - createTable:
+            tableName: jobs
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: external_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: company_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_jobs_company
+                    references: companies(id)
+              - column:
+                  name: title
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: job_page_url
+                  type: varchar(1000)
+              - column:
+                  name: apply_url
+                  type: varchar(1000)
+              - column:
+                  name: description
+                  type: longtext
+              - column:
+                  name: locations
+                  type: text
+              - column:
+                  name: tags
+                  type: text
+              - column:
+                  name: posted_at
+                  type: datetime
+              - column:
+                   name: is_active
+                   type: tinyint(1)
+                   defaultValueNumeric: 1
+                   constraints:
+                     nullable: false
+              - column:
+                  name: last_synced_at
+                  type: datetime

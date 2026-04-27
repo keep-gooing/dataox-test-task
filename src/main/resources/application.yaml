@@ -1,0 +1,36 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: dataox-test-task
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/dataox_test?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.yaml
+
+scraper:
+  api:
+    base-url: ${SCRAPER_API_URL:https://api.getro.com/api/v2/collections/89}
+    jobs-endpoint: /search/jobs
+    job-functions-endpoint: /search/job_functions
+    hits-per-page: 50
+    max-pages: 100
+    thread-pool-size: 6
+    timeout-minutes: 15
+  schedule:
+    cron: ${SCRAPER_CRON:0 0 3 * * ?}

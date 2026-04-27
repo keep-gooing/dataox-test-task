@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: 05-create-scrape-logs-table
+      author: scraper
+      changes:
+        - createTable:
+            tableName: scrape_logs
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: started_at
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: finished_at
+                  type: datetime
+              - column:
+                  name: jobs_fetched
+                  type: int
+                  defaultValueNumeric: 0
+              - column:
+                  name: jobs_created
+                  type: int
+                  defaultValueNumeric: 0
+              - column:
+                  name: jobs_updated
+                  type: int
+                  defaultValueNumeric: 0
+              - column:
+                  name: jobs_deactivated
+                  type: int
+                  defaultValueNumeric: 0
+              - column:
+                  name: status
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: error_message
+                  type: text
